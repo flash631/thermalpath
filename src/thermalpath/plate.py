@@ -10,6 +10,7 @@ from thermalpath.grid import RectangularGrid
 from thermalpath.models import Link, Network, Node, _scalar
 from thermalpath.networks import solve_steady
 from thermalpath.plate_diagnostics import PlateBalance, _plate_balance
+from thermalpath.plate_materials import OrthotropicConductivity
 from thermalpath.sources import RectangularHeater, map_heaters
 
 
@@ -41,7 +42,7 @@ class PlateResult:
 
 def solve_plate(
     grid: RectangularGrid,
-    conductivity_w_m_k: float | Sequence[float],
+    conductivity_w_m_k: float | Sequence[float] | OrthotropicConductivity,
     *,
     west_k: float | None = None,
     east_k: float | None = None,
@@ -59,10 +60,12 @@ def solve_plate(
     ----------
     grid : RectangularGrid
         Orthogonal cells with constant positive thickness [m].
-    conductivity_w_m_k : float or sequence of float
+    conductivity_w_m_k : float, sequence of float or OrthotropicConductivity
         Finite positive isotropic conductivity [W/(m K)]. A scalar applies
         everywhere; a flat sequence supplies one value per cell in x-first
         order. Material interfaces must follow cell faces, with perfect contact.
+        OrthotropicConductivity supplies separate positive x/y components
+        aligned with the grid; off-diagonal conductivity is not supported.
     west_k, east_k, south_k, north_k : float or None, optional
         Constant positive temperature [K] on the named geometric edge.
         None leaves the edge available for flux or convection; if neither is
@@ -102,6 +105,7 @@ def solve_plate(
     -----
     Solves sum_lateral Q_out + Q_broad_out = mapped_heater_power. Conductance is
     A / (d_cell/k_cell + d_other/k_other), using the two half widths.
+    For orthotropic material, k is the component normal to that face.
     A includes thickness. A fixed boundary uses G = k_cell*A/d_cell,
     with the cell half width, not the full width. Edge convection uses
     G = A/(d_cell/k_cell + 1/h). Broad-face exchange uses G = h_sum*dx*dy,
@@ -187,7 +191,7 @@ class _PlateAssembly:
 
 def _assemble_plate(
     grid: RectangularGrid,
-    conductivity_w_m_k: float | Sequence[float],
+    conductivity_w_m_k: float | Sequence[float] | OrthotropicConductivity,
     *,
     west_k: float | None,
     east_k: float | None,
@@ -202,18 +206,11 @@ def _assemble_plate(
     if not isinstance(grid, RectangularGrid):
         raise ValueError("grid must be a RectangularGrid")
     heater_powers = map_heaters(grid, heaters)
-    if isinstance(conductivity_w_m_k, Sequence) and not isinstance(
-        conductivity_w_m_k, (str, bytes)
-    ):
-        if len(conductivity_w_m_k) != grid.cell_count:
-            raise ValueError("conductivity sequence must contain one value per cell")
-        conductivities = tuple(
-            _scalar(value, f"conductivity_w_m_k[{cell}]", positive=True)
-            for cell, value in enumerate(conductivity_w_m_k)
-        )
+    if isinstance(conductivity_w_m_k, OrthotropicConductivity):
+        kx = _conductivities(conductivity_w_m_k.kx_w_m_k, grid.cell_count)
+        ky = _conductivities(conductivity_w_m_k.ky_w_m_k, grid.cell_count)
     else:
-        conductivity = _scalar(conductivity_w_m_k, "conductivity_w_m_k", positive=True)
-        conductivities = (conductivity,) * grid.cell_count
+        kx = ky = _conductivities(conductivity_w_m_k, grid.cell_count)
     edges = (west_k, east_k, south_k, north_k)
     names = ("west", "east", "south", "north")
     fluxes = _edge_mapping(edge_flux_w_m2, "edge_flux_w_m2", names)
@@ -251,10 +248,11 @@ def _assemble_plate(
     broad_links = []
     powers = [[0.0] * 4 for _ in range(grid.cell_count)]
     for cell in range(grid.cell_count):
-        conductivity = conductivities[cell]
         ix, iy = grid.indices(cell)
         distances = (widths[ix] / 2,) * 2 + (heights[iy] / 2,) * 2
         for side, neighbor in enumerate(grid.neighbors(cell)):
+            conductivities = kx if side < 2 else ky
+            conductivity = conductivities[cell]
             if neighbor is not None:
                 if side in (0, 2):
                     continue  # Each internal face is constructed once.
@@ -344,6 +342,18 @@ def _assemble_plate(
         tuple(broad_links),
         anchored,
     )
+
+
+def _conductivities(value: float | Sequence[float], count: int) -> tuple[float, ...]:
+    """Preserve the scalar/cellwise conductivity domain for each direction."""
+    if isinstance(value, Sequence) and not isinstance(value, (str, bytes)):
+        if len(value) != count:
+            raise ValueError("conductivity sequence must contain one value per cell")
+        return tuple(
+            _scalar(item, f"conductivity_w_m_k[{cell}]", positive=True)
+            for cell, item in enumerate(value)
+        )
+    return (_scalar(value, "conductivity_w_m_k", positive=True),) * count
 
 
 def _edge_mapping[T](

@@ -146,3 +146,9 @@ features require appropriate analytical references, tests, and documented limits
   updates, signed energies, separate time/RMS spatial refinement and bounded
   sparse reuse. Retain original maximum-error results and the 0.08 K limit.
   Completion date: 2026-11-09. Evidence: docs/devlog/day34.md.
+- [x] D35 | plate materials | Grid-aligned orthotropic conduction.
+  Acceptance: preserve isotropic inputs and dense defaults; verify independent
+  rational states, powers and energies, directional boundaries and separate
+  spatial/time refinement. Retain the failed 64-step result; the approved
+  128-step study meets the unchanged 0.03 K limit.
+  Completion date: 2026-11-17. Evidence: docs/devlog/day35.md.

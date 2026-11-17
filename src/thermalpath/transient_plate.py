@@ -8,6 +8,7 @@ from thermalpath.boundaries import Convection
 from thermalpath.grid import RectangularGrid
 from thermalpath.models import _scalar
 from thermalpath.plate import _assemble_plate
+from thermalpath.plate_materials import OrthotropicConductivity
 from thermalpath.sources import RectangularHeater
 from thermalpath.transient_energy import (
     TransientEnergyBalance,
@@ -52,7 +53,7 @@ def _cell_values(
 
 def solve_transient_plate(
     grid: RectangularGrid,
-    conductivity_w_m_k: float | Sequence[float],
+    conductivity_w_m_k: float | Sequence[float] | OrthotropicConductivity,
     volumetric_heat_capacity_j_m3_k: float | Sequence[float],
     initial_temperatures_k: float | Sequence[float],
     times_s: Sequence[float],
@@ -73,9 +74,10 @@ def solve_transient_plate(
     ----------
     grid : RectangularGrid
         Orthogonal cells with positive constant thickness [m].
-    conductivity_w_m_k : float or sequence of float
+    conductivity_w_m_k : float, sequence of float or OrthotropicConductivity
         Positive isotropic conductivity [W/(m K)], uniform or one per cell.
         Material interfaces follow cell faces and have perfect contact.
+        OrthotropicConductivity supplies separate grid-aligned x/y components.
     volumetric_heat_capacity_j_m3_k : float or sequence of float
         Positive density times specific heat [J/(m3 K)], uniform or one per
         cell in x-first order. Cell heat capacity is this value times volume.

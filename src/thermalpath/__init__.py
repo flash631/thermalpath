@@ -8,6 +8,7 @@ from thermalpath.models import Link, Network, Node
 from thermalpath.networks import SteadyResult, solve_steady
 from thermalpath.plate import PlateResult, solve_plate
 from thermalpath.plate_diagnostics import PlateBalance
+from thermalpath.plate_materials import OrthotropicConductivity
 from thermalpath.resistance import conduction_resistance, series_temperature
 from thermalpath.sources import RectangularHeater, map_heaters
 from thermalpath.transient import RCResult, rc_step
@@ -24,6 +25,7 @@ __all__ = [
     "Link",
     "Network",
     "Node",
+    "OrthotropicConductivity",
     "PlateBalance",
     "PlateResult",
     "RCResult",

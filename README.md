@@ -23,6 +23,9 @@ use [cell overlap integration](docs/sources.md). Each solved plate reports
 Use `solve_plate(..., backend="sparse")` for sparse matrix assembly and solving;
 the dense backend remains the default. The [sparse plate record](docs/devlog/day32.md)
 reports independent reference checks and bounded storage measurements.
+Use `OrthotropicConductivity(kx_w_m_k=..., ky_w_m_k=...)` for separate
+grid-aligned conductivities in steady or transient plates; see
+[directional materials](docs/orthotropic_plate.md) for inputs and limits.
 A synthetic [heat-spreader study](docs/case_study.md) compares three plate
 thicknesses under nominal and stress loads, with numerical checks and a
 qualified recommendation for further evaluation. Reports

@@ -248,3 +248,9 @@ include tests/verification/test_comparison_arithmetic.py
 include tests/integration/test_reference_comparison_example.py
 include docs/decisions/0024-exact-reference-comparison.md
 include docs/devlog/day24.md
+include src/thermalpath/plate_materials.py
+include tests/unit/test_orthotropic_plate.py
+include tests/verification/test_orthotropic_plate_reference.py
+include docs/orthotropic_plate.md
+include docs/decisions/0035-grid-aligned-orthotropy.md
+include docs/devlog/day35.md
