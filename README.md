@@ -26,6 +26,8 @@ reports independent reference checks and bounded storage measurements.
 Use `OrthotropicConductivity(kx_w_m_k=..., ky_w_m_k=...)` for separate
 grid-aligned conductivities in steady or transient plates; see
 [directional materials](docs/orthotropic_plate.md) for inputs and limits.
+Both plate solvers also support prescribed finite
+[internal contact resistance](docs/plate_contacts.md) between adjacent cells.
 A synthetic [heat-spreader study](docs/case_study.md) compares three plate
 thicknesses under nominal and stress loads, with numerical checks and a
 qualified recommendation for further evaluation. Reports

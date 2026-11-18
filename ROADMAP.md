@@ -152,3 +152,8 @@ features require appropriate analytical references, tests, and documented limits
   spatial/time refinement. Retain the failed 64-step result; the approved
   128-step study meets the unchanged 0.03 K limit.
   Completion date: 2026-11-17. Evidence: docs/devlog/day35.md.
+- [x] D36 | plate contacts | Finite internal contact resistance.
+  Acceptance: preserve zero-contact behavior and dense defaults; verify
+  independent rational states, powers and energies, continuum interface jumps,
+  transient refinement, input domains and sparse reuse with frozen tolerances.
+  Completion date: 2026-11-18. Evidence: docs/devlog/day36.md.

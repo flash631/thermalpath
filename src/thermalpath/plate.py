@@ -6,7 +6,7 @@ from dataclasses import dataclass
 from typing import Literal
 
 from thermalpath.boundaries import Convection
-from thermalpath.grid import RectangularGrid
+from thermalpath.grid import RectangularGrid, _index
 from thermalpath.models import Link, Network, Node, _scalar
 from thermalpath.networks import solve_steady
 from thermalpath.plate_diagnostics import PlateBalance, _plate_balance
@@ -52,6 +52,7 @@ def solve_plate(
     edge_convection: Mapping[str, Convection] | None = None,
     face_convection: Convection | None = None,
     heaters: Sequence[RectangularHeater] = (),
+    contact_resistance_m2_k_w: Mapping[tuple[int, int], float] | None = None,
     backend: Literal["dense", "sparse"] = "dense",
 ) -> PlateResult:
     """Solve a steady plate with prescribed or convective boundaries.
@@ -63,7 +64,7 @@ def solve_plate(
     conductivity_w_m_k : float, sequence of float or OrthotropicConductivity
         Finite positive isotropic conductivity [W/(m K)]. A scalar applies
         everywhere; a flat sequence supplies one value per cell in x-first
-        order. Material interfaces must follow cell faces, with perfect contact.
+        order. Material interfaces must follow cell faces.
         OrthotropicConductivity supplies separate positive x/y components
         aligned with the grid; off-diagonal conductivity is not supported.
     west_k, east_k, south_k, north_k : float or None, optional
@@ -84,6 +85,12 @@ def solve_plate(
     heaters : sequence of RectangularHeater, optional
         Uniform nonnegative heat inputs integrated over cell/footprint overlaps.
         Every footprint must lie fully inside the plate; overlapping inputs add.
+    contact_resistance_m2_k_w : mapping of tuple of int to float or None, optional
+        Finite nonnegative area-specific contact resistance [m2 K/W] on internal
+        faces. Keys are pairs of adjacent flat cell indices in either order;
+        duplicate reversed pairs are rejected. Omitted pairs and zero values
+        mean perfect contact. Interfaces have no heat storage. The mapping is
+        copied; exterior and broad-face contacts are not supported.
     backend : {"dense", "sparse"}, optional
         Dense NumPy solve by default. Select sparse explicitly for SciPy's
         sparse assembly and SuperLU solve through the steady-network solver.
@@ -104,7 +111,8 @@ def solve_plate(
     Notes
     -----
     Solves sum_lateral Q_out + Q_broad_out = mapped_heater_power. Conductance is
-    A / (d_cell/k_cell + d_other/k_other), using the two half widths.
+    A / (d_cell/k_cell + R_contact + d_other/k_other), using the two half widths
+    and the optional area-specific contact resistance.
     For orthotropic material, k is the component normal to that face.
     A includes thickness. A fixed boundary uses G = k_cell*A/d_cell,
     with the cell half width, not the full width. Edge convection uses
@@ -128,6 +136,7 @@ def solve_plate(
         edge_convection=edge_convection,
         face_convection=face_convection,
         heaters=heaters,
+        contact_resistance_m2_k_w=contact_resistance_m2_k_w,
     )
     heater_powers = assembly.heater_powers
     powers = [list(row) for row in assembly.prescribed_powers]
@@ -201,10 +210,12 @@ def _assemble_plate(
     edge_convection: Mapping[str, Convection] | None,
     face_convection: Convection | None,
     heaters: Sequence[RectangularHeater],
+    contact_resistance_m2_k_w: Mapping[tuple[int, int], float] | None = None,
 ) -> _PlateAssembly:
     """Assemble constant conductances and loads, allowing unanchored plates."""
     if not isinstance(grid, RectangularGrid):
         raise ValueError("grid must be a RectangularGrid")
+    contacts = _contact_resistances(grid, contact_resistance_m2_k_w)
     heater_powers = map_heaters(grid, heaters)
     if isinstance(conductivity_w_m_k, OrthotropicConductivity):
         kx = _conductivities(conductivity_w_m_k.kx_w_m_k, grid.cell_count)
@@ -282,6 +293,7 @@ def _assemble_plate(
                 endpoint = names[side]
             distance = _scalar(distance, "face distance", positive=True)
             area = grid.face_areas_m2(cell)[side]
+            contact = 0.0 if neighbor is None else contacts.get((cell, neighbor), 0.0)
             if neighbor is None and names[side] in convection:
                 film = convection[names[side]].coefficient_w_m2_k
                 half_resistance = _scalar(
@@ -296,8 +308,10 @@ def _assemble_plate(
                     positive=True,
                 )
                 conductance = area / resistance_factor
-            elif neighbor is not None and conductivity != conductivities[neighbor]:
-                # Series half-cell resistances, multiplied by the common area.
+            elif neighbor is not None and (
+                conductivity != conductivities[neighbor] or contact > 0
+            ):
+                # Half-cell and contact resistance factors share the same area.
                 left = _scalar(
                     distances[side] / conductivity,
                     "face resistance factor",
@@ -309,7 +323,7 @@ def _assemble_plate(
                     positive=True,
                 )
                 resistance_factor = _scalar(
-                    left + right, "face resistance factor", positive=True
+                    left + right + contact, "face resistance factor", positive=True
                 )
                 conductance = area / resistance_factor
             else:
@@ -342,6 +356,31 @@ def _assemble_plate(
         tuple(broad_links),
         anchored,
     )
+
+
+def _contact_resistances(
+    grid: RectangularGrid, value: Mapping[tuple[int, int], float] | None
+) -> dict[tuple[int, int], float]:
+    """Copy finite internal-face resistance data in increasing cell order."""
+    if value is None:
+        return {}
+    if not isinstance(value, Mapping):
+        raise ValueError("contact resistance must map cell-index pairs to values")
+    result = {}
+    for pair, resistance in value.items():
+        if not isinstance(pair, tuple) or len(pair) != 2:
+            raise ValueError("contact resistance keys must be pairs of cell indices")
+        a, b = (_index(cell, grid.cell_count, "contact cell") for cell in pair)
+        if b not in grid.neighbors(a):
+            raise ValueError("contact cells must share an internal face")
+        key = (min(a, b), max(a, b))
+        if key in result:
+            raise ValueError("contact face must not be supplied in both orientations")
+        normalized = _scalar(resistance, "contact resistance")
+        if normalized < 0:
+            raise ValueError("contact resistance must be nonnegative")
+        result[key] = normalized
+    return result
 
 
 def _conductivities(value: float | Sequence[float], count: int) -> tuple[float, ...]:

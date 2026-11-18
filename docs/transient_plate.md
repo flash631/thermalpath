@@ -111,8 +111,10 @@ follows the occupied entries, but factorization may need more storage. The
 full temperature and energy history also grows with cells and intervals.
 
 The model has no radiation, phase change, temperature-dependent properties,
-contact resistance, varying-in-time loads or adaptive stepping. Conductivity
-is isotropic within each cell, with perfect contact between cells. Negative
+varying-in-time loads or adaptive stepping. Conductivity may be isotropic or
+[grid-aligned orthotropic](orthotropic_plate.md). Cells have perfect contact
+unless finite [internal contact resistance](plate_contacts.md) is supplied.
+Negative
 flux inputs may heat the plate; positive outward flux can cool it below the
 supported temperature domain, in which case the calculation raises `ValueError`.
 Positivity is checked at computed states, not throughout the continuous path.

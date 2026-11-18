@@ -7,6 +7,9 @@ for the interface derivation and references. Lateral edges support fixed
 positive temperatures, insulation, prescribed flux and convection. Optional
 broad-face convection uses a combined coefficient; see [boundary conventions](plate_boundaries.md).
 Optional [rectangular heaters](sources.md) prescribe integrated cell inputs.
+Optional [internal contact resistance](plate_contacts.md) adds a prescribed
+resistance between adjacent cells. Directional conductivity is described in
+[orthotropic materials](orthotropic_plate.md).
 The derivations below cover source-free fixed/insulated edges with insulated broad faces.
 The temperature is assumed uniform through the thickness. Inputs
 are synthetic unless separate measurement provenance is supplied.

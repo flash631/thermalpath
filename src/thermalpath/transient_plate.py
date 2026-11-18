@@ -66,6 +66,7 @@ def solve_transient_plate(
     edge_convection: Mapping[str, Convection] | None = None,
     face_convection: Convection | None = None,
     heaters: Sequence[RectangularHeater] = (),
+    contact_resistance_m2_k_w: Mapping[tuple[int, int], float] | None = None,
     backend: Literal["dense", "sparse"] = "dense",
 ) -> TransientPlateResult:
     """Integrate a depth-averaged plate with constant properties and loads.
@@ -76,7 +77,7 @@ def solve_transient_plate(
         Orthogonal cells with positive constant thickness [m].
     conductivity_w_m_k : float, sequence of float or OrthotropicConductivity
         Positive isotropic conductivity [W/(m K)], uniform or one per cell.
-        Material interfaces follow cell faces and have perfect contact.
+        Material interfaces follow cell faces.
         OrthotropicConductivity supplies separate grid-aligned x/y components.
     volumetric_heat_capacity_j_m3_k : float or sequence of float
         Positive density times specific heat [J/(m3 K)], uniform or one per
@@ -102,6 +103,12 @@ def solve_transient_plate(
     heaters : sequence of RectangularHeater, optional
         Constant nonnegative power inputs integrated over footprint overlaps.
         Heater watts are not multiplied by thickness.
+    contact_resistance_m2_k_w : mapping of tuple of int to float or None, optional
+        Constant finite nonnegative area-specific contact resistance [m2 K/W]
+        on internal faces, keyed by adjacent flat cell-index pairs. Either
+        orientation is accepted; reversed duplicates are rejected. Omitted
+        pairs and zero values mean perfect contact. The mapping is copied.
+        Interfaces have no heat storage; exterior/broad contacts are unsupported.
     backend : {"dense", "sparse"}, optional
         Dense solve by default; select sparse for assembly and single-factor
         reuse on consecutive exactly equal computed time steps within a call.
@@ -142,6 +149,7 @@ def solve_transient_plate(
         edge_convection=edge_convection,
         face_convection=face_convection,
         heaters=heaters,
+        contact_resistance_m2_k_w=contact_resistance_m2_k_w,
     )
     volumetric = _cell_values(
         volumetric_heat_capacity_j_m3_k,
