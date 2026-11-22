@@ -157,3 +157,8 @@ features require appropriate analytical references, tests, and documented limits
   independent rational states, powers and energies, continuum interface jumps,
   transient refinement, input domains and sparse reuse with frozen tolerances.
   Completion date: 2026-11-18. Evidence: docs/devlog/day36.md.
+- [x] D37 | radiation | Gray surface flux and steady surface equilibrium.
+  Acceptance: use explicit temperature brackets and signed component fluxes;
+  verify independent high-precision direct-power and Newton references,
+  limiting cases, domain failures and numerical stopping behavior.
+  Completion date: 2026-11-22. Evidence: docs/devlog/day37.md.

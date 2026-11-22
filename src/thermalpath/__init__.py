@@ -9,6 +9,11 @@ from thermalpath.networks import SteadyResult, solve_steady
 from thermalpath.plate import PlateResult, solve_plate
 from thermalpath.plate_diagnostics import PlateBalance
 from thermalpath.plate_materials import OrthotropicConductivity
+from thermalpath.radiation import (
+    SurfaceEquilibriumResult,
+    radiation_heat_flux,
+    solve_surface_equilibrium,
+)
 from thermalpath.resistance import conduction_resistance, series_temperature
 from thermalpath.sources import RectangularHeater, map_heaters
 from thermalpath.transient import RCResult, rc_step
@@ -32,6 +37,7 @@ __all__ = [
     "RectangularGrid",
     "RectangularHeater",
     "SteadyResult",
+    "SurfaceEquilibriumResult",
     "TransientEnergyBalance",
     "TransientPlateResult",
     "TransientResult",
@@ -41,10 +47,12 @@ __all__ = [
     "heat_balance",
     "loads_case",
     "map_heaters",
+    "radiation_heat_flux",
     "rc_step",
     "series_temperature",
     "solve_plate",
     "solve_steady",
+    "solve_surface_equilibrium",
     "solve_transient",
     "solve_transient_plate",
     "transient_energy_balance",

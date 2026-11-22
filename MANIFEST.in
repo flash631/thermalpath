@@ -259,3 +259,9 @@ include tests/verification/test_plate_contact_reference.py
 include docs/plate_contacts.md
 include docs/decisions/0036-internal-contact-resistance.md
 include docs/devlog/day36.md
+include src/thermalpath/radiation.py
+include tests/unit/test_radiation.py
+include tests/verification/test_radiation_reference.py
+include docs/radiation.md
+include docs/decisions/0037-surface-radiation.md
+include docs/devlog/day37.md

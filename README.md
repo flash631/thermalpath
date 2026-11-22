@@ -28,6 +28,9 @@ grid-aligned conductivities in steady or transient plates; see
 [directional materials](docs/orthotropic_plate.md) for inputs and limits.
 Both plate solvers also support prescribed finite
 [internal contact resistance](docs/plate_contacts.md) between adjacent cells.
+The standalone [surface radiation API](docs/radiation.md) evaluates gray
+radiation flux and solves a uniform steady surface balance with optional
+convection and an explicit temperature bracket.
 A synthetic [heat-spreader study](docs/case_study.md) compares three plate
 thicknesses under nominal and stress loads, with numerical checks and a
 qualified recommendation for further evaluation. Reports
