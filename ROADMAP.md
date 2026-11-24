@@ -162,3 +162,8 @@ features require appropriate analytical references, tests, and documented limits
   verify independent high-precision direct-power and Newton references,
   limiting cases, domain failures and numerical stopping behavior.
   Completion date: 2026-11-22. Evidence: docs/devlog/day37.md.
+- [x] D38 | enclosure radiation | Closed two-surface diffuse-gray exchange.
+  Acceptance: preserve explicit geometry and sign conventions; verify exact
+  radiosity references, reciprocal areas and view factors, limiting cases,
+  adjacent-temperature cancellation and domain/range rejection.
+  Completion date: 2026-11-24. Evidence: docs/devlog/day38.md.

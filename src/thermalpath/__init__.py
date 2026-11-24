@@ -2,6 +2,7 @@
 
 from thermalpath.boundaries import Convection
 from thermalpath.diagnostics import HeatBalance, check_connectivity, heat_balance
+from thermalpath.enclosure_radiation import two_surface_radiation_power
 from thermalpath.grid import RectangularGrid
 from thermalpath.io import dumps_case, loads_case
 from thermalpath.models import Link, Network, Node
@@ -56,4 +57,5 @@ __all__ = [
     "solve_transient",
     "solve_transient_plate",
     "transient_energy_balance",
+    "two_surface_radiation_power",
 ]

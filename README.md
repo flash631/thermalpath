@@ -31,6 +31,9 @@ Both plate solvers also support prescribed finite
 The standalone [surface radiation API](docs/radiation.md) evaluates gray
 radiation flux and solves a uniform steady surface balance with optional
 convection and an explicit temperature bracket.
+The [two-surface enclosure API](docs/enclosure_radiation.md) calculates
+signed radiation power between two prescribed diffuse-gray surfaces,
+including mutual reflections and a supplied reciprocal view factor.
 A synthetic [heat-spreader study](docs/case_study.md) compares three plate
 thicknesses under nominal and stress loads, with numerical checks and a
 qualified recommendation for further evaluation. Reports
