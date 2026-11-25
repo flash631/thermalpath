@@ -271,3 +271,9 @@ include tests/verification/test_enclosure_radiation_reference.py
 include docs/enclosure_radiation.md
 include docs/decisions/0038-two-surface-enclosure.md
 include docs/devlog/day38.md
+include src/thermalpath/enclosure.py
+include tests/unit/test_enclosure.py
+include tests/verification/test_enclosure_reference.py
+include docs/enclosure.md
+include docs/decisions/0039-enclosure-radiosity.md
+include docs/devlog/day39.md

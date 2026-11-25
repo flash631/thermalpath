@@ -167,3 +167,8 @@ features require appropriate analytical references, tests, and documented limits
   radiosity references, reciprocal areas and view factors, limiting cases,
   adjacent-temperature cancellation and domain/range rejection.
   Completion date: 2026-11-24. Evidence: docs/devlog/day38.md.
+- [x] D39 | enclosure radiation | Prescribed-temperature multi-surface radiosity.
+  Acceptance: verify closed reciprocal view factors, independent exact rational
+  radiosities and signed powers, analytical limits, numerical range guards and
+  a bounded dense solve. Retain energy imbalance and cancellation limitations.
+  Completion date: 2026-11-25. Evidence: docs/devlog/day39.md.

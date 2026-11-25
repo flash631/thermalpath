@@ -34,6 +34,9 @@ convection and an explicit temperature bracket.
 The [two-surface enclosure API](docs/enclosure_radiation.md) calculates
 signed radiation power between two prescribed diffuse-gray surfaces,
 including mutual reflections and a supplied reciprocal view factor.
+The [multi-surface enclosure solver](docs/enclosure.md) computes radiosity,
+incoming radiation and net outward powers for up to 128 prescribed-temperature
+surfaces with a supplied closed, reciprocal view-factor matrix.
 A synthetic [heat-spreader study](docs/case_study.md) compares three plate
 thicknesses under nominal and stress loads, with numerical checks and a
 qualified recommendation for further evaluation. Reports
