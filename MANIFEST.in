@@ -277,3 +277,10 @@ include tests/verification/test_enclosure_reference.py
 include docs/enclosure.md
 include docs/decisions/0039-enclosure-radiosity.md
 include docs/devlog/day39.md
+include src/thermalpath/temperature_conductivity.py
+include tests/unit/test_temperature_conductivity.py
+include tests/verification/test_temperature_conductivity_reference.py
+include examples/temperature_conductivity.py
+include docs/temperature_conductivity.md
+include docs/decisions/0040-tabulated-conductivity.md
+include docs/devlog/day40.md

@@ -37,6 +37,9 @@ including mutual reflections and a supplied reciprocal view factor.
 The [multi-surface enclosure solver](docs/enclosure.md) computes radiosity,
 incoming radiation and net outward powers for up to 128 prescribed-temperature
 surfaces with a supplied closed, reciprocal view-factor matrix.
+The [temperature-dependent conductivity API](docs/temperature_conductivity.md)
+interpolates positive conductivity tables and integrates steady heat flow through
+a uniform slab with prescribed end temperatures and no lateral loss.
 A synthetic [heat-spreader study](docs/case_study.md) compares three plate
 thicknesses under nominal and stress loads, with numerical checks and a
 qualified recommendation for further evaluation. Reports

@@ -18,6 +18,10 @@ from thermalpath.radiation import (
 )
 from thermalpath.resistance import conduction_resistance, series_temperature
 from thermalpath.sources import RectangularHeater, map_heaters
+from thermalpath.temperature_conductivity import (
+    TabulatedConductivity,
+    slab_conduction_power,
+)
 from thermalpath.transient import RCResult, rc_step
 from thermalpath.transient_energy import (
     TransientEnergyBalance,
@@ -41,6 +45,7 @@ __all__ = [
     "RectangularHeater",
     "SteadyResult",
     "SurfaceEquilibriumResult",
+    "TabulatedConductivity",
     "TransientEnergyBalance",
     "TransientPlateResult",
     "TransientResult",
@@ -53,6 +58,7 @@ __all__ = [
     "radiation_heat_flux",
     "rc_step",
     "series_temperature",
+    "slab_conduction_power",
     "solve_enclosure_radiation",
     "solve_plate",
     "solve_steady",

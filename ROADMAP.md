@@ -172,3 +172,9 @@ features require appropriate analytical references, tests, and documented limits
   radiosities and signed powers, analytical limits, numerical range guards and
   a bounded dense solve. Retain energy imbalance and cancellation limitations.
   Completion date: 2026-11-25. Evidence: docs/devlog/day39.md.
+- [x] D40 | material properties | Tabulated temperature-dependent conductivity.
+  Acceptance: verify positive piecewise-linear interpolation and signed integrals
+  with independent rational references; calculate steady slab heat flow with
+  explicit signs, bounded input domains and checked numerical range. Preserve
+  existing spatial models and document the absence of physical validation.
+  Completion date: 2026-12-04. Evidence: docs/devlog/day40.md.
