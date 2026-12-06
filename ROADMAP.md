@@ -178,3 +178,8 @@ features require appropriate analytical references, tests, and documented limits
   explicit signs, bounded input domains and checked numerical range. Preserve
   existing spatial models and document the absence of physical validation.
   Completion date: 2026-12-04. Evidence: docs/devlog/day40.md.
+- [x] D41 | slab temperature | Steady profile from tabulated conductivity.
+  Acceptance: invert the conductivity integral with explicit numerical
+  diagnostics; verify independent rational/quadratic references, segment heat
+  flow, analytical limits, adjacent temperatures and domain/range failures.
+  Completion date: 2026-12-06. Evidence: docs/devlog/day41.md.
