@@ -11,6 +11,10 @@ from thermalpath.networks import SteadyResult, solve_steady
 from thermalpath.plate import PlateResult, solve_plate
 from thermalpath.plate_diagnostics import PlateBalance
 from thermalpath.plate_materials import OrthotropicConductivity
+from thermalpath.radial_conduction import (
+    cylinder_conduction_power,
+    sphere_conduction_power,
+)
 from thermalpath.radiation import (
     SurfaceEquilibriumResult,
     radiation_heat_flux,
@@ -53,6 +57,7 @@ __all__ = [
     "TransientResult",
     "check_connectivity",
     "conduction_resistance",
+    "cylinder_conduction_power",
     "dumps_case",
     "heat_balance",
     "loads_case",
@@ -68,6 +73,7 @@ __all__ = [
     "solve_surface_equilibrium",
     "solve_transient",
     "solve_transient_plate",
+    "sphere_conduction_power",
     "transient_energy_balance",
     "two_surface_radiation_power",
 ]

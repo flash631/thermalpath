@@ -183,3 +183,8 @@ features require appropriate analytical references, tests, and documented limits
   diagnostics; verify independent rational/quadratic references, segment heat
   flow, analytical limits, adjacent temperatures and domain/range failures.
   Completion date: 2026-12-06. Evidence: docs/devlog/day41.md.
+- [x] D42 | radial conduction | Shell power from tabulated conductivity.
+  Acceptance: verify independent rational integrals and high-precision geometry,
+  thin shells, adjacent temperatures, scale laws, subdivision conservation and
+  numerical range checks. Retain explicit assumptions and evidence limits.
+  Completion date: 2026-12-07. Evidence: docs/devlog/day42.md.

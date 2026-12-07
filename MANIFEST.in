@@ -290,3 +290,10 @@ include tests/verification/test_slab_temperature_reference.py
 include examples/slab_temperature.py
 include docs/decisions/0041-slab-temperature.md
 include docs/devlog/day41.md
+include src/thermalpath/radial_conduction.py
+include tests/unit/test_radial_conduction.py
+include tests/verification/test_radial_conduction_reference.py
+include examples/radial_conduction.py
+include docs/radial_conduction.md
+include docs/decisions/0042-radial-conduction.md
+include docs/devlog/day42.md

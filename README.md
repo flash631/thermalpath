@@ -41,6 +41,9 @@ The [temperature-dependent conductivity API](docs/temperature_conductivity.md)
 interpolates positive conductivity tables and integrates steady heat flow through
 a uniform slab with prescribed end temperatures and no lateral loss. It also
 calculates the temperature at a chosen position by inverting that integral.
+The [radial conduction API](docs/radial_conduction.md) uses those tables to
+calculate signed total heat flow through a cylindrical or spherical shell
+with prescribed surface temperatures and purely radial conduction.
 A synthetic [heat-spreader study](docs/case_study.md) compares three plate
 thicknesses under nominal and stress loads, with numerical checks and a
 qualified recommendation for further evaluation. Reports
