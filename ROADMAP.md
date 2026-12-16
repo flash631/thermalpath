@@ -188,3 +188,8 @@ features require appropriate analytical references, tests, and documented limits
   thin shells, adjacent temperatures, scale laws, subdivision conservation and
   numerical range checks. Retain explicit assumptions and evidence limits.
   Completion date: 2026-12-07. Evidence: docs/devlog/day42.md.
+- [x] D43 | radial temperature | Steady profiles from tabulated conductivity.
+  Acceptance: verify independent exact-integral and quadratic inverses,
+  logarithmic/reciprocal geometry, subdivision conservation, thin shells,
+  adjacent temperatures and numerical range/iteration diagnostics.
+  Completion date: 2026-12-16. Evidence: docs/devlog/day43.md.

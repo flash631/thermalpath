@@ -15,6 +15,11 @@ from thermalpath.radial_conduction import (
     cylinder_conduction_power,
     sphere_conduction_power,
 )
+from thermalpath.radial_temperature import (
+    RadialTemperatureResult,
+    solve_cylinder_temperature,
+    solve_sphere_temperature,
+)
 from thermalpath.radiation import (
     SurfaceEquilibriumResult,
     radiation_heat_flux,
@@ -46,6 +51,7 @@ __all__ = [
     "PlateBalance",
     "PlateResult",
     "RCResult",
+    "RadialTemperatureResult",
     "RectangularGrid",
     "RectangularHeater",
     "SlabTemperatureResult",
@@ -66,9 +72,11 @@ __all__ = [
     "rc_step",
     "series_temperature",
     "slab_conduction_power",
+    "solve_cylinder_temperature",
     "solve_enclosure_radiation",
     "solve_plate",
     "solve_slab_temperature",
+    "solve_sphere_temperature",
     "solve_steady",
     "solve_surface_equilibrium",
     "solve_transient",

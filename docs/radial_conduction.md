@@ -12,6 +12,9 @@ The cylinder also excludes heat loss through its ends. These functions do not
 calculate convection coefficients, temperatures of surrounding fluids, or a
 temperature profile. The existing network and plate solvers are unchanged.
 
+The separate [shell temperature functions](radial_temperature.md) evaluate a
+temperature profile using the same material and radial assumptions.
+
 ## Inputs and example
 
 | Input | Unit | Required domain |

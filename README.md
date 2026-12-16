@@ -44,6 +44,8 @@ calculates the temperature at a chosen position by inverting that integral.
 The [radial conduction API](docs/radial_conduction.md) uses those tables to
 calculate signed total heat flow through a cylindrical or spherical shell
 with prescribed surface temperatures and purely radial conduction.
+The [shell temperature API](docs/radial_temperature.md) also evaluates the
+temperature at an interior radius, with a numerical bracket and residual.
 A synthetic [heat-spreader study](docs/case_study.md) compares three plate
 thicknesses under nominal and stress loads, with numerical checks and a
 qualified recommendation for further evaluation. Reports

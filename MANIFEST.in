@@ -297,3 +297,10 @@ include examples/radial_conduction.py
 include docs/radial_conduction.md
 include docs/decisions/0042-radial-conduction.md
 include docs/devlog/day42.md
+include src/thermalpath/radial_temperature.py
+include tests/unit/test_radial_temperature.py
+include tests/verification/test_radial_temperature_reference.py
+include examples/radial_temperature.py
+include docs/radial_temperature.md
+include docs/decisions/0043-radial-temperature.md
+include docs/devlog/day43.md
