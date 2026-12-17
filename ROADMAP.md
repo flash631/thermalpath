@@ -193,3 +193,8 @@ features require appropriate analytical references, tests, and documented limits
   logarithmic/reciprocal geometry, subdivision conservation, thin shells,
   adjacent temperatures and numerical range/iteration diagnostics.
   Completion date: 2026-12-16. Evidence: docs/devlog/day43.md.
+- [x] D44 | CI maintenance | Node.js 24 action compatibility.
+  Acceptance: verify official immutable action references and runtime support;
+  preserve workflow permissions, inputs, platform coverage and all quality
+  checks; inspect distribution contents and verify the exact revision in CI.
+  Completion date: 2026-12-17. Evidence: docs/devlog/day44.md.
