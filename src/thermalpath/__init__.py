@@ -26,6 +26,7 @@ from thermalpath.radiation import (
     solve_surface_equilibrium,
 )
 from thermalpath.resistance import conduction_resistance, series_temperature
+from thermalpath.slab_convection import SlabConvectionResult, solve_slab_convection
 from thermalpath.slab_temperature import SlabTemperatureResult, solve_slab_temperature
 from thermalpath.sources import RectangularHeater, map_heaters
 from thermalpath.temperature_conductivity import (
@@ -54,6 +55,7 @@ __all__ = [
     "RadialTemperatureResult",
     "RectangularGrid",
     "RectangularHeater",
+    "SlabConvectionResult",
     "SlabTemperatureResult",
     "SteadyResult",
     "SurfaceEquilibriumResult",
@@ -75,6 +77,7 @@ __all__ = [
     "solve_cylinder_temperature",
     "solve_enclosure_radiation",
     "solve_plate",
+    "solve_slab_convection",
     "solve_slab_temperature",
     "solve_sphere_temperature",
     "solve_steady",

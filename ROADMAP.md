@@ -198,3 +198,8 @@ features require appropriate analytical references, tests, and documented limits
   preserve workflow permissions, inputs, platform coverage and all quality
   checks; inspect distribution contents and verify the exact revision in CI.
   Completion date: 2026-12-17. Evidence: docs/devlog/day44.md.
+- [x] D45 | slab convection | Tabulated conductivity with two surface films.
+  Acceptance: verify independent decimal roots and rational resistance limits,
+  reversed flow, insulation, area scaling, domains and iteration/range failures;
+  report surface temperatures, signed flow and numerical diagnostics.
+  Completion date: 2026-12-18. Evidence: docs/devlog/day45.md.

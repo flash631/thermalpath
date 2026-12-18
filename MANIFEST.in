@@ -306,3 +306,10 @@ include docs/decisions/0043-radial-temperature.md
 include docs/devlog/day43.md
 include docs/decisions/0044-ci-action-runtime.md
 include docs/devlog/day44.md
+include src/thermalpath/slab_convection.py
+include tests/unit/test_slab_convection.py
+include tests/verification/test_slab_convection_reference.py
+include examples/slab_convection.py
+include docs/slab_convection.md
+include docs/decisions/0045-slab-convection.md
+include docs/devlog/day45.md

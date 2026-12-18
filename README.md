@@ -298,6 +298,10 @@ result to guide a design.
 Contribution guidance is in [CONTRIBUTING.md](CONTRIBUTING.md). The release is
 licensed under [MIT](LICENSE), with attribution to ThermalPath contributors.
 
+The [slab convection solver](docs/slab_convection.md) finds both surface
+temperatures and signed heat flow for tabulated conductivity and two constant
+surface films. Run `python examples/slab_convection.py` for a synthetic example.
+
 ## References
 
 - [NASA: verification and validation](https://www.grc.nasa.gov/www/wind/valid/tutorial/overview.html)
